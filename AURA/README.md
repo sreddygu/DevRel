@@ -125,8 +125,15 @@ Event schema: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 | Ears — speech | Whisper Base | QNN / Hexagon NPU or existing `whisper.cpp` path | Default speech-to-text model for interactive latency. |
 | Ears — accurate speech | Whisper Small | QNN / Hexagon NPU, on demand | Optional higher-accuracy transcription when latency permits. |
 | Memory | All-MiniLM-L6-v2 | QNN / Hexagon NPU | Generate 384-dimensional embeddings for semantic recall. |
-| Brain | Qwen3-4B-Instruct-2507 W4A16 | Genie/GenieX on a supported trusted local host | Reason over retrieved Events through an OpenAI-compatible endpoint. |
-| Brain fallback | Qwen2.5 0.5B GGUF | `llama.cpp` on IQ8 CPU | Fully standalone reasoning when the host Genie endpoint is unavailable. |
+| Brain | Gemma-4-E4B-it W4A16 | Genie/GenieX on the Hexagon NPU (AI Hub package for `qcs8275`, HTP v75) | Reason over retrieved Events through an OpenAI-compatible endpoint. Package is about 9.2 GiB; an on-board run is not yet verified. |
+| Brain, alternative | Qwen3-4B-Instruct-2507 W4A16 | Genie/GenieX on a supported trusted local host | Same role; IQ8 is not an officially listed target for this bundle. |
+| Brain, no-NPU mode | Qwen2.5 0.5B GGUF | `llama.cpp` on IQ8 CPU | Standalone reasoning when no NPU brain is available. Outside the NPU-only stack. |
+
+**Reference hardware.** The IQ8 (QCS8275, Hexagon HTP v75) stands in for the
+Arduino VENTUNO Q, which uses the same chip with 16 GB of LPDDR5 shared by the CPU,
+GPU and NPU, and a 40-TOPS Hexagon NPU. The development IQ8 exposes about 11 GiB, so
+confirm memory headroom on a VENTUNO Q before enabling the full pipeline next to the
+9.2 GiB Gemma package.
 
 The recommended audio path runs YAMNet continuously and invokes Whisper only
 when speech or another configured event is detected. This reduces unnecessary
@@ -222,7 +229,7 @@ via whisper.cpp + piper) — see [`docs/IQ8_DEPLOYMENT.md`](docs/IQ8_DEPLOYMENT.
 | Audio     | YAMNet event detection via QNN NPU                   |
 | Speech    | Whisper Base/Small STT; piper/MeloTTS output          |
 | Memory    | SQLite + All-MiniLM-L6-v2 semantic embeddings        |
-| LLM       | IQ8 llama.cpp CPU fallback or trusted-host Qwen3 Genie endpoint |
+| LLM       | Gemma-4-E4B W4A16 on the NPU via Genie; Qwen3 or llama.cpp CPU as alternatives |
 | Agent     | LangGraph · MCP-compatible tools (future phase)     |
 | Storage   | SQLite event log + lightweight vector retrieval      |
 | UI        | FastAPI + Streamlit                                 |
