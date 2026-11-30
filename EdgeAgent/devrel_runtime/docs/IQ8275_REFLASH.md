@@ -36,7 +36,7 @@
   | QAIRT (on-device) | **2.43.0** ← the reason for reflash |
   | HTP / Hexagon arch | **v75** (`libSnpeHtpV75Skel.so` present) |
   | Runtimes | `qnn-net-run`, `snpe-net-run` at `/usr/bin` |
-  | SSH | `ubuntu@10.92.210.214`, key `~/.ssh/iq8_nopass` (also pw `qualcomm123`) |
+  | SSH | `ubuntu@<board-ip>`, key `~/.ssh/iq8_nopass` (password login: use your password manager, never commit it) |
   | Serial console | FTDI FT4232H → AP console (was COM11); SAIL on adjacent port |
 
 ---

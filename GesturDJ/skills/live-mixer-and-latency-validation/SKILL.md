@@ -32,12 +32,12 @@ stage. Its `--buffer_ms` is the audio stage: use the measured overhead from
 | 112 ms (warm output stream, worst case plus the 52.7 ms hardware queue) | **112.6 ms** | **pass** (`--player warm`) |
 
 Recognizer p95 is 2.4 ms and the mix step p95 is 11 ms, so the audio stage decides the result. The driver-level row uses the cold-start figures from [`audio-output-integration`](../audio-output-integration/SKILL.md), so spawning a player per gesture fails the budget on this board. One output stream kept open ([`warm_output.py`](../../gesture_scripts/warm_output.py), `--player warm`) passes: with the worst warm figure (59 ms to the sink, from [`audio-output-integration`](../audio-output-integration/SKILL.md)) plus the 52.7 ms hardware queue, the live path's p95 is 112.6 ms, and the recognizer plus mix step now cost under 1 ms because no process is started
-([`buffer40`](../../evidence/iq8-run/live-latency-buffer40.json),
-[`buffer500`](../../evidence/iq8-run/live-latency-buffer500.json),
-[`measured overhead`](../../evidence/iq8-run/live-latency-measured-overhead.json),
-[`driver level`](../../evidence/iq8-run/live-latency-driver-level.json),
-[`warm stream`](../../evidence/iq8-run/live-latency-warm.json), [`warm replay`](../../evidence/iq8-run/live-mixer-warm.json),
-[`replay`](../../evidence/iq8-run/live-mixer-report.json)).
+(`buffer40` (local evidence, not committed),
+`buffer500` (local evidence, not committed),
+`measured overhead` (local evidence, not committed),
+`driver level` (local evidence, not committed),
+`warm stream` (local evidence, not committed), `warm replay` (local evidence, not committed),
+`replay` (local evidence, not committed)).
 
 ## Rules
 

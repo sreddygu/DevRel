@@ -70,7 +70,7 @@ Goal: run Gemma on the **Hexagon NPU** instead of CPU. GGUF CANNOT run on the NP
 
 ## SSH access to IQ9 (from WSL)
 
-- Host `192.168.29.185`, user `ubuntu`, password `qualcomm12349`. aarch64, 8 cores, 34 GB RAM.
+- Host `<board-ip>`, user `ubuntu`, password from your password manager (never commit it). aarch64, 8 cores, 34 GB RAM.
 - No `sshpass`/`sudo` on WSL. Used an askpass helper: `/tmp/askpass.sh` (echoes the password) with `SSH_ASKPASS_REQUIRE=force setsid -w ssh ...`. **Note: password is in plaintext at /tmp/askpass.sh — delete when done; SSH keys would be better.**
 - Project on device: `~/projects/LLM`. llama.cpp at `~/projects/llama.cpp` (built, v9588), symlinked to `~/llama.cpp`.
 
