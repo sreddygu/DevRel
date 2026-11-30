@@ -37,6 +37,12 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/EdgeAgent",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "validate_ssh_connection"
+        }
+      ],
       "versions": [
         {
           "version": "0.1.0",

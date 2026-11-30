@@ -19,7 +19,7 @@ Set up and inspect EdgeAgent, a portable tool-using LLM agent, with a llama.cpp 
 - **Compatibility:** devkits `qcs8275-iq-8275-evk-pro`, `qcs9075-iq-9075-evk`; target OS `qualcomm_linux` (qli-2.0); host OS `windows`, `linux`
 - **Requirements:** Python 3.10+; llama.cpp server (CPU) or Genie shim over QAIRT (NPU, Snapdragon X Elite host)
 - **References:** [EdgeAgent README](../README.md), [Run on IQ8](../RUN_ON_IQ8.md), [NPU quickstart](../devrel_runtime/docs/NPU_QUICKSTART.md)
-- **Hub triggers:** none
+- **Hub triggers:** `suggest-install` after `validate_ssh_connection`
 - **Manifest:** [`skills.json`](../skills.json)
 - **Procedure:** [`SKILL.md`](../skills/edge-agent-runtime-setup/SKILL.md)
 
