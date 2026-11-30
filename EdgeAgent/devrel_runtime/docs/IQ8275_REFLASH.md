@@ -5,7 +5,7 @@
 > to load HTP context binaries compiled by the DevRel server / AI Hub Models.
 >
 > **Why reflash:** the board shipped with **QAIRT 2.43.0**, which is below the
-> 2.45 compile floor. A `.bin` compiled by the host/server QAIRT 2.47 fails to
+> 2.45 compile floor. A `.bin` compiled by the host/server QAIRT 2.51 fails to
 > load on-device with `Using newer context binary on old SDK` (err 5000 /
 > 0x1388). See `INSTALL_ISSUES_REPORT.md` Issue 24. Reflashing to a QLI image
 > carrying QAIRT ≥2.45 is the documented fix for on-device NPU inference.

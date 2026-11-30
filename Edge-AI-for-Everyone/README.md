@@ -13,7 +13,7 @@ depends on. It's where a developer learns the *pipeline*: take a model, quantize
 it, target the NPU, and deploy the same artifact across the fleet.
 
 > **Status: mostly built and verified.** This story is grounded in work already
-> proven on the bench: Qwen3-4B W4A16 Genie export end-to-end (QAIRT 2.47), the
+> proven on the bench: Qwen3-4B W4A16 Genie export end-to-end (QAIRT 2.51), the
 > IQ8/IQ9 CPU+NPU model matrix, and the LLM project's GGUF/llama.cpp path. The
 > experimental **llama.cpp Hexagon (GGUF-direct NPU)** path is documented in
 > `../LLM/HEXAGON_NPU.md`.

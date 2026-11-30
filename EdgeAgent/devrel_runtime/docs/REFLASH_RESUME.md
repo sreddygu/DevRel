@@ -6,15 +6,15 @@
 
 ## The one-line status
 NPU inference on both IQ boards is blocked by the **QAIRT version wall** (Issue
-24): the DevRel server compiles `.bin` at **2.47**, both boards run **2.43** on-device,
-and a 2.47 binary won't load on a 2.43 runtime (`err 5000` / "newer context binary
+24): the DevRel server compiles `.bin` at **2.51**, both boards run **2.43** on-device,
+and a 2.51 binary won't load on a 2.43 runtime (`err 5000` / "newer context binary
 on old SDK"). **The fix is a reflash to a QLI image carrying QAIRT ≥2.45.** All
 software-side workarounds are exhausted and proven dead ends (see below).
 
 ## Fleet state (verified 2026-07-23)
 | Board | IP | SSH key | SoC / HTP | On-device QAIRT | Reachable now |
 |---|---|---|---|---|---|
-| X-Elite host | (local) | — | v73 / SDK **2.47.1** | host, not a target | ✅ |
+| X-Elite host | (local) | — | v73 / SDK **2.51.40** | host, not a target | ✅ |
 | IQ8 (QCS8275) | 10.92.210.214 | `~/.ssh/iq8_nopass` | qcs8275 / **v75** | **2.43.0** | ❌ offline (port 22 timeout) |
 | IQ9 (QCS9075) | 192.168.29.185 | `~/.ssh/iq9_nopass` | qcs9075 / **v73** | **2.43.0** | ✅ (on 192.168.29.x subnet) |
 
@@ -43,7 +43,7 @@ the Windows Launcher GUI, or download the QPM3-gated tools/image (VPN + Qualcomm
 - Qualcomm_Launcher 2.1.0, QDL 2.3.9.2, CDM ARM64 driver v2.12.36.20 — all from QPM3
 - IQ8 EVK download-button / EDL-entry location (open item in `IQ8275_REFLASH.md`)
 
-Note: `IQ9075_REFLASH.md` lists board QAIRT as "validated 2.47.0" but the real
+Note: `IQ9075_REFLASH.md` lists board QAIRT as "validated 2.51.40" but the real
 board today is **2.43.0** — so flashing that QLI image should land ≥2.45 and kill
 the wall.
 
