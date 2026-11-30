@@ -13,7 +13,7 @@ _Author: Pavan R_
 | Item | Needed for |
 |------|-----------|
 | Qualcomm_Launcher 2.1.0 (Windows-AnyCPU) | Flashing |
-| QAIRT v2.48.40.260702 (or the board-native 2.47) | On-device runtime |
+| QAIRT v2.48.40.260702 (or the board-native 2.51) | On-device runtime |
 | CDM v2.12.36.20 Universal Driver for ARM64 (WHQL) | USB device enumeration |
 | QDL 2.3.9.2 (Win ARM64) | Low-level download |
 | BIG-IP Edge Client VPN | QGenie / Claude model access (see `VPN_QGENIE.md`) |
@@ -68,7 +68,7 @@ Full dependency list + links: **`IQ9075_REFLASH.md`**.
    cat /etc/os-release          # QLI 2.0
    ls /usr/lib/libQnnHtp.so     # HTP backend present
    ls /dev/fastrpc-*            # FastRPC (DSP) node present
-   qnn-net-run --version        # QAIRT 2.47 on-device runtime
+   qnn-net-run --version        # QAIRT 2.51 on-device runtime
    ```
 
 ## 4. Flashing SOP

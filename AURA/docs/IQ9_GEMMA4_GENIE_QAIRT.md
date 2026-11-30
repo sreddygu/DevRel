@@ -38,7 +38,7 @@ Official QAIRT documentation:
 Installed primary documentation:
 
 ```text
-C:\Qualcomm\AIStack\QAIRT\2.47.1.260610\docs\QAIRT-Docs\Genie\index.html
+C:\Qualcomm\AIStack\QAIRT\2.51.40.260930\docs\QAIRT-Docs\Genie\index.html
 ```
 
 ## Saved Host Artifacts

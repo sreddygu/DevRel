@@ -32,7 +32,7 @@ Official QAIRT documentation:
 Installed primary documentation is also available at:
 
 ```text
-C:\Qualcomm\AIStack\QAIRT\2.47.1.260610\docs\QAIRT-Docs\Genie\index.html
+C:\Qualcomm\AIStack\QAIRT\2.51.40.260930\docs\QAIRT-Docs\Genie\index.html
 ```
 
 ## Saved Artifacts
@@ -99,7 +99,7 @@ weight sharing: enabled
 ```text
 GenieX CLI: 0.6.1
 GenieX bundled QAIRT: 2.45
-QAIRT SDK: C:\Qualcomm\AIStack\QAIRT\2.47.1.260610
+QAIRT SDK: C:\Qualcomm\AIStack\QAIRT\2.51.40.260930
 Linux ABI: aarch64-oe-linux-gcc11.2
 ```
 
@@ -173,7 +173,7 @@ lib\aarch64-oe-linux-gcc11.2\libGenie.so
 ## Known Risks
 
 - The model package was generated with QAIRT 2.45 while the available host SDK
-  is QAIRT 2.47.1. Runtime compatibility must be verified on IQ8 before copying
+  is QAIRT 2.51.40. Runtime compatibility must be verified on IQ8 before copying
   or replacing libraries.
 - The package is approximately 9.2 GiB. Transfer individual files and verify
   sizes or hashes so an interrupted copy can resume without retransferring the
@@ -191,7 +191,7 @@ lib\aarch64-oe-linux-gcc11.2\libGenie.so
 The IQ8 runtime was inspected and had the correct QNN HTP v75 libraries, but it
 did not contain `libGenie.so` or `genie-t2t-run`.
 
-The following QAIRT 2.47.1 files were copied successfully:
+The following QAIRT 2.51.40 files were copied successfully:
 
 ```text
 /opt/qnn/bin/genie-t2t-run
