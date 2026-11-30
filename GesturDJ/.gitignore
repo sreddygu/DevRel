@@ -77,3 +77,6 @@ env/
 .mypy_cache/
 .ruff_cache/
 # --- end managed block ---
+
+# Run evidence (measured outputs from a PC or board run) is local, not committed
+evidence/

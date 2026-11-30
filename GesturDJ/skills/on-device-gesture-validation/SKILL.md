@@ -39,9 +39,9 @@ Parity 1.19e-06; held-out accuracy 1.0 (30 samples); latency p50 0.17 ms, p95
 ## Measured (Qualcomm IQ8 board, synthetic data)
 
 Torch-free, parity skipped: accuracy 1.0 (30 samples), latency p50 0.228 ms, p95
-0.282 ms. Evidence: [`onnx-validation.json`](../../evidence/iq8-run/onnx-validation.json). This is an IQ8, not a Ventuno Q.
+0.282 ms. Evidence: `onnx-validation.json` (local evidence, not committed). This is an IQ8, not a Ventuno Q.
 
-Complete when [`onnx-validation.json`](../../evidence/pc-run/onnx-validation.json) exists and a verdict names the failed check,
+Complete when `onnx-validation.json` (local evidence, not committed) exists and a verdict names the failed check,
 or says all passed on this machine.
 
 <!-- skills-hub:begin -->

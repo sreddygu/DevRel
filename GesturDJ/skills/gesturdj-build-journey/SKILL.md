@@ -18,8 +18,8 @@ Related context in the GesturDJ repository: [`skills/gesture-event-contract`](..
 
 | # | Step | Skill / tool | Gate to pass before the next step |
 | --- | --- | --- | --- |
-| 1 | Discover the host (and board, if any) | `device-and-host-discovery` / `discover-host` | [`device-profile.json`](../../evidence/pc-run/device-profile.json) written; missing packages listed |
-| 2 | Prepare data | `gesture-dataset-preparation` / `make-synthetic-dataset`, `check-dataset` | [`dataset-report.json`](../../evidence/pc-run/dataset-report.json) `ok: true`; decision recorded |
+| 1 | Discover the host (and board, if any) | `device-and-host-discovery` / `discover-host` | `device-profile.json` (local evidence, not committed) written; missing packages listed |
+| 2 | Prepare data | `gesture-dataset-preparation` / `make-synthetic-dataset`, `check-dataset` | `dataset-report.json` (local evidence, not committed) `ok: true`; decision recorded |
 | 3 | Train | `gesture-model-training-and-evaluation` | model files exist; held-out accuracy **and count** reported |
 | 4 | Export | `model-export-and-deployment` / `export-onnx` | single `.onnx`; torch-free predict returns a label |
 | 5 | Validate where it will run | `on-device-gesture-validation` / `validate-onnx` | parity, held-out accuracy and latency pass, or the failed check is named |
@@ -40,13 +40,13 @@ Related context in the GesturDJ repository: [`skills/gesture-event-contract`](..
 
 ## State carried between steps
 
-[`device-profile.json`](../../evidence/pc-run/device-profile.json), [`dataset-report.json`](../../evidence/pc-run/dataset-report.json), the model folder (with the seed and
-package versions), [`onnx-validation.json`](../../evidence/pc-run/onnx-validation.json), `mix_map.json`.
+`device-profile.json` (local evidence, not committed), `dataset-report.json` (local evidence, not committed), the model folder (with the seed and
+package versions), `onnx-validation.json` (local evidence, not committed), `mix_map.json`.
 
 ## Evidence
 
 Steps 1 to 5 were run on a PC in a clean virtual environment, with
-the failures and fixes recorded under [`evidence/pc-run/`](../../evidence/pc-run/). Step 6 is design
+the failures and fixes recorded under `evidence/pc-run/` (local evidence, not committed). Step 6 is design
 only. The Ventuno Q and real sensor data have not been run.
 
 <!-- skills-hub:begin -->

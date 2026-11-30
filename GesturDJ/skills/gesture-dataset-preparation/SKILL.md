@@ -41,7 +41,7 @@ Synthetic data is easy: the PyTorch model scored 1.0 on 30 held-out samples. Tha
 shows the code path works, not that a real wrist movement will be recognized. Say
 this in the decision.
 
-Complete when [`dataset-report.json`](../../evidence/pc-run/dataset-report.json) exists, `ok` is true, warnings were shown, and
+Complete when `dataset-report.json` (local evidence, not committed) exists, `ok` is true, warnings were shown, and
 the decision is recorded. This skill never trains a model and never edits the
 developer's files.
 

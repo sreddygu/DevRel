@@ -34,7 +34,7 @@ GesturDJ stage run?*
 4. **Fallback:** if no generator device exists or the developer does not own one,
    the generator stage is placed on the PC (CPU).
 
-## Output: [`device-profile.json`](../../evidence/pc-run/device-profile.json)
+## Output: `device-profile.json` (local evidence, not committed)
 
 ```json
 {

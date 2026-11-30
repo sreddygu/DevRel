@@ -60,8 +60,8 @@ python gesture_scripts/live_mixer.py --model_dir outputs --mix_map mix_map.json 
 Measured on a Qualcomm IQ8 (3 gestures, 6 replayed windows, 40 ms audio buffer): 4 applied,
 1 debounced, 1 in cooldown; inference 0.5 to 2.3 ms, mix 1 to 5 ms, worst estimated
 gesture-to-sound 45.7 ms against the 200 ms budget
-([`mix_map.json`](../../evidence/iq8-run/mix_map.json),
-[`live-mixer-report.json`](../../evidence/iq8-run/live-mixer-report.json)). The estimate ends at
+(`mix_map.json` (local evidence, not committed),
+`live-mixer-report.json` (local evidence, not committed)). The estimate ends at
 "player started plus configured buffer"; it was not measured at the speaker and no real
 gesture was used. It understates the audio stage: at the driver level a cold player start reaches the hardware
 236 to 280 ms after the gesture is handled, over the whole budget (see

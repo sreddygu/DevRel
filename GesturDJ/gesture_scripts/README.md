@@ -148,5 +148,5 @@ Read-only helpers, each one operation with a meaningful exit code:
 - [`validate_onnx.py`](validate_onnx.py): parity vs the PyTorch checkpoint, held-out accuracy using the training split, single-sample latency vs a budget. `--no_parity` on a board without torch.
 - [`gesture_preprocess.py`](gesture_preprocess.py): the NumPy-only preprocessing, split out of [`gesture_pytorch_model.py`](gesture_pytorch_model.py) so the ONNX scripts never import `torch`. [`gesture_pytorch_model.py`](gesture_pytorch_model.py) re-exports it, so training code is unchanged.
 
-Changed: [`export_gesture_pytorch_to_onnx.py`](export_gesture_pytorch_to_onnx.py) (UTF-8 output; embeds the weights so the result is one file), [`requirements-train-pytorch.txt`](requirements-train-pytorch.txt) (adds `onnx`, `onnxscript`), [`ventunoq.md`](ventunoq.md) (full copy list). Why: see [`../evidence/pc-run/`](../evidence/pc-run/).
+Changed: [`export_gesture_pytorch_to_onnx.py`](export_gesture_pytorch_to_onnx.py) (UTF-8 output; embeds the weights so the result is one file), [`requirements-train-pytorch.txt`](requirements-train-pytorch.txt) (adds `onnx`, `onnxscript`), [`ventunoq.md`](ventunoq.md) (full copy list). Why: see `../evidence/pc-run/` (local evidence, not committed).
 

@@ -32,7 +32,7 @@ is the wall time minus the 100 ms clip: player start-up plus the buffer drain.
 | `pw-play`, default | 130 ms | 146 ms |
 | `pw-play`, 40 ms | 133 ms | 135 ms |
 
-All exited 0 ([`audio-output-probe.json`](../../evidence/iq8-run/audio-output-probe.json)).
+All exited 0 (`audio-output-probe.json` (local evidence, not committed)).
 
 ## Driver-level check (closer to sound)
 
@@ -54,7 +54,7 @@ converter (`delay`, 2528 frames at 48 kHz = 52.7 ms).
 | `paplay` | 226.9 ms | 52.7 ms | 280 ms | 288 ms |
 | warm device (already RUNNING) | 0 | 52.7 ms | at least 53 ms | |
 
-Every cold start is over the 200 ms budget on its own ([`hw-latency.json`](../../evidence/iq8-run/hw-latency.json)).
+Every cold start is over the 200 ms budget on its own (`hw-latency.json` (local evidence, not committed)).
 The warm figure is a floor from the queue alone, not a measurement of a warm stream.
 
 **Correction:** the process-level overhead above (112 to 237 ms) is not an upper bound for first sound. The
@@ -80,10 +80,10 @@ It writes a click into a temporary null sink and times its arrival with a record
 | Player started per gesture (sound server already running) | 116 to 132 ms | 145 to 152 ms | 153 ms |
 
 Add the hardware queue (52.7 ms measured; 23 to 31 ms when the warm stream is the only client,
-[`warm-hw-status.txt`](../../evidence/iq8-run/warm-hw-status.txt)) for the path to the converter: the warm stream
+`warm-hw-status.txt` (local evidence, not committed)) for the path to the converter: the warm stream
 is about 100 ms at its worst, against 236 to 280 ms for a cold player start. The null sink is a proxy: the real
 sink runs its own graph cycle, and the recorder reads 10 ms chunks. Evidence:
-[`warm-stream.json`](../../evidence/iq8-run/warm-stream.json).
+`warm-stream.json` (local evidence, not committed).
 
 ## Speaker level
 
