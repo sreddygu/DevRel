@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "skills": [
     {
-      "name": "aura-agent-orchestration",
+      "name": "on-device-ai-agent-setup",
       "displayName": "AURA On-Device Agent Setup",
       "owner": "sreddygu",
       "description": "Set up AURA (Autonomous Understanding and Responsive Agents), a privacy-first on-device AI agent that sees, listens, remembers and acts, on an Arduino VENTUNO Q or a Qualcomm Dragonwing IQ-8275 (IQ8) board, and choose the smallest milestone (vision, speech, memory or agent) to build first. Does not start device services or touch hardware unless you approve.",
@@ -21,7 +21,9 @@
         "physical-ai",
         "on-device-ai",
         "iq8",
-        "ventuno-q"
+        "ventuno-q",
+        "device",
+        "setup"
       ],
       "useCases": [
         "Set up the AURA on-device agent on my IQ8 board",
@@ -34,13 +36,19 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/AURA",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "get_active_device"
+        }
+      ],
       "versions": [
         {
           "version": "0.1.0",
-          "path": "AURA/skills/aura-agent-orchestration",
-          "docPath": "AURA/skills/aura-agent-orchestration/SKILL.md",
+          "path": "AURA/skills/on-device-ai-agent-setup",
+          "docPath": "AURA/skills/on-device-ai-agent-setup/SKILL.md",
           "files": [
-            "AURA/skills/aura-agent-orchestration/SKILL.md"
+            "AURA/skills/on-device-ai-agent-setup/SKILL.md"
           ],
           "compatibility": {
             "devkits": [

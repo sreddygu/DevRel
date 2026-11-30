@@ -108,6 +108,12 @@ TRIGGERS = {
     "device-identity-discovery": [("get_active_device", "suggest-install")],
     "device-target-configuration": [("get_active_device", "suggest-install")],
     "device-connectivity-validation": [("validate_ssh_connection", "suggest-install")],
+    # Board-side skills: the logical next step once a board is detected or reachable.
+    "on-device-ai-agent-setup": [("get_active_device", "suggest-install")],
+    "edge-agent-runtime-setup": [("validate_ssh_connection", "suggest-install")],
+    "on-device-gesture-validation": [("validate_ssh_connection", "suggest-install")],
+    "music-model-npu-deployment": [("get_active_device", "suggest-install")],
+    "vision-model-validation": [("get_active_device", "suggest-install")],
 }
 
 
@@ -182,7 +188,7 @@ PROJECT_TAGS = {
 # evidence-only skills, and the internal-visibility qli_dogfooding skills.
 CATALOG = {
     ".": {"public-asset-license-review", "release-bundle-preparation", "device-readiness"},
-    "AURA": {"aura-agent-orchestration"},
+    "AURA": {"on-device-ai-agent-setup"},
     "EdgeAgent": {"edge-agent-runtime-setup"},
     "GesturDJ": {
         "gesturdj-build-journey", "gesture-dataset-preparation",

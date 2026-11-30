@@ -33,6 +33,12 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/VSaaS",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "get_active_device"
+        }
+      ],
       "versions": [
         {
           "version": "0.1.0",
