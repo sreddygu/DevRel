@@ -125,15 +125,15 @@ Event schema: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 | Ears — speech | Whisper Base | QNN / Hexagon NPU or existing `whisper.cpp` path | Default speech-to-text model for interactive latency. |
 | Ears — accurate speech | Whisper Small | QNN / Hexagon NPU, on demand | Optional higher-accuracy transcription when latency permits. |
 | Memory | All-MiniLM-L6-v2 | QNN / Hexagon NPU | Generate 384-dimensional embeddings for semantic recall. |
-| Brain | Gemma-4-E4B-it W4A16 | Genie/GenieX on the Hexagon NPU (AI Hub package for `qcs8275`, HTP v75) | Reason over retrieved Events through an OpenAI-compatible endpoint. Package is about 9.2 GiB; an on-board run is not yet verified. |
-| Brain, alternative | Qwen3-4B-Instruct-2507 W4A16 | Genie/GenieX on a supported trusted local host | Same role; IQ8 is not an officially listed target for this bundle. |
+| Brain | Qwen3-4B-Instruct-2507 W4A16 | Genie/GenieX on the Hexagon NPU (AI Hub package for the Arduino VENTUNO Q / `qcs8275`, HTP v75, built with QAIRT 2.51; 3.2 GB) | Reason over retrieved Events through an OpenAI-compatible endpoint. Package downloaded and staged on the IQ8; the first on-board run did not complete (see `docs/IQ8_DEPLOYMENT.md`). |
+| Brain, alternative | Gemma-4-E4B-it W4A16 | Genie/GenieX on the Hexagon NPU | AI Hub lists it for this device, but the GenieX catalog returned no chipsets for it on 2026-11-30, so it could not be downloaded. About 9.2 GiB when available. |
 | Brain, no-NPU mode | Qwen2.5 0.5B GGUF | `llama.cpp` on IQ8 CPU | Standalone reasoning when no NPU brain is available. Outside the NPU-only stack. |
 
 **Reference hardware.** The IQ8 (QCS8275, Hexagon HTP v75) stands in for the
 Arduino VENTUNO Q, which uses the same chip with 16 GB of LPDDR5 shared by the CPU,
 GPU and NPU, and a 40-TOPS Hexagon NPU. The development IQ8 exposes about 11 GiB, so
 confirm memory headroom on a VENTUNO Q before enabling the full pipeline next to the
-9.2 GiB Gemma package.
+brain model (3.2 GB for Qwen3-4B).
 
 The recommended audio path runs YAMNet continuously and invokes Whisper only
 when speech or another configured event is detected. This reduces unnecessary
@@ -229,7 +229,7 @@ via whisper.cpp + piper) — see [`docs/IQ8_DEPLOYMENT.md`](docs/IQ8_DEPLOYMENT.
 | Audio     | YAMNet event detection via QNN NPU                   |
 | Speech    | Whisper Base/Small STT; piper/MeloTTS output          |
 | Memory    | SQLite + All-MiniLM-L6-v2 semantic embeddings        |
-| LLM       | Gemma-4-E4B W4A16 on the NPU via Genie; Qwen3 or llama.cpp CPU as alternatives |
+| LLM       | Qwen3-4B W4A16 on the NPU via Genie; llama.cpp CPU as a no-NPU alternative |
 | Agent     | LangGraph · MCP-compatible tools (future phase)     |
 | Storage   | SQLite event log + lightweight vector retrieval      |
 | UI        | FastAPI + Streamlit                                 |
