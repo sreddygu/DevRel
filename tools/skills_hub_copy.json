@@ -58,7 +58,7 @@
       "Can I claim this sample works on my board, or only on my PC?"
     ]
   },
-  "aura-agent-orchestration": {
+  "on-device-ai-agent-setup": {
     "displayName": "AURA On-Device Agent Setup",
     "description": "Set up AURA (Autonomous Understanding and Responsive Agents), a privacy-first on-device AI agent that sees, listens, remembers and acts, on an Arduino VENTUNO Q or a Qualcomm Dragonwing IQ-8275 (IQ8) board, and choose the smallest milestone (vision, speech, memory or agent) to build first. Does not start device services or touch hardware unless you approve.",
     "useCases": [

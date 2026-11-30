@@ -1,5 +1,5 @@
 ---
-name: aura-agent-orchestration
+name: on-device-ai-agent-setup
 description: "Prepare AURA, an on-device physical-AI agent (camera, microphone, memory and local LLM) for Arduino VENTUNO Q and Qualcomm IQ8, and pick the smallest milestone to run, without starting device services by default."
 version: 0.1.0
 ---

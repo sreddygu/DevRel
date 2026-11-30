@@ -13,7 +13,7 @@ _Author: Pavan R_
 | # | Tool | Version | Purpose |
 |---|------|---------|---------|
 | 1 | Qualcomm_Launcher | **2.1.0** (Windows-AnyCPU) | GUI flashing tool |
-| 2 | QAIRT | **v2.48.40.260702** (board-native validated at 2.47.0) | On-device runtime + host converter |
+| 2 | QAIRT | **v2.48.40.260702** (board-native validated at 2.51.40) | On-device runtime + host converter |
 | 3 | CDM Universal Driver for ARM64 | **v2.12.36.20** (WHQL-certified) | USB device enumeration on the host |
 | 4 | QDL | **2.3.9.2** (Win ARM64) | Low-level download (EDL/9008) |
 | 5 | BIG-IP Edge Client | latest | VPN for QGenie/Claude access — see `VPN_QGENIE.md` |
@@ -32,7 +32,7 @@ _Author: Pavan R_
 | SoC | QCS9075 (Dragonwing IQ-9075) |
 | BSP | Qualcomm Linux QLI 2.0 |
 | Kernel | 6.18.30 |
-| QAIRT (on-device) | 2.47.0 |
+| QAIRT (on-device) | 2.51.40 |
 | HTP / Hexagon arch | **v73** (`libQnnHtp.so`) |
 | GPU | Adreno 663 (QNN GPU backend blocked — see `IQ9075_GPU_STATUS.md`) |
 | FastRPC | `/dev/fastrpc-cdsp` present (DSP acceleration active) |

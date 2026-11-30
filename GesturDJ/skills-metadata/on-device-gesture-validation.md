@@ -19,7 +19,7 @@ On the machine that will run the gesture recognizer (for example a Qualcomm Drag
 - **Compatibility:** devkits `qcs8275-iq-8275-evk-pro`; target OS `qualcomm_linux` (qli-2.0)
 - **Requirements:** Python 3.10+; PC and Qualcomm IQ8 board (Qualcomm Linux 2.0); QAIRT for the NPU music path
 - **References:** [GesturDJ README](../README.md), [IQ8 SSH runbook](../ACE-Step/IQ8_SSH_RUNBOOK.md)
-- **Hub triggers:** none
+- **Hub triggers:** `suggest-install` after `validate_ssh_connection`
 - **Manifest:** [`skills.json`](../skills.json)
 - **Procedure:** [`SKILL.md`](../skills/on-device-gesture-validation/SKILL.md)
 

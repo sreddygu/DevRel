@@ -1,5 +1,5 @@
 schema_version: "1.0"
-id: "aura-agent-orchestration"
+id: "on-device-ai-agent-setup"
 name: "AURA Agent Orchestration"
 version: "0.1.0"
 description: "Prepare and inspect an AURA milestone runtime without activating device services by default."

@@ -19,7 +19,7 @@ Validate an ONNX or Qualcomm AI Engine Direct (QNN) object detector, for example
 - **Compatibility:** devkits `qcs8275-iq-8275-evk-pro`
 - **Requirements:** Python 3.12 and Linux (Ubuntu 24.04); ONNX Runtime or QNN YOLOv8 DLC for real perception
 - **References:** [VSaaS README](../README.md), [Edge AI notes](../docs/EDGE_AI.md)
-- **Hub triggers:** none
+- **Hub triggers:** `suggest-install` after `get_active_device`
 - **Manifest:** [`skills.json`](../skills.json)
 - **Procedure:** [`SKILL.md`](../skills/vision-model-validation/SKILL.md)
 

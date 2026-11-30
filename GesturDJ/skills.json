@@ -301,6 +301,12 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "get_active_device"
+        }
+      ],
       "versions": [
         {
           "version": "0.1.0",
@@ -413,6 +419,12 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "validate_ssh_connection"
+        }
+      ],
       "versions": [
         {
           "version": "0.2.0",

@@ -35,7 +35,7 @@ resolution at `libQnnGpu.so` load time.
 
 ## Why newer QAIRT does not fix it
 
-Three QAIRT versions were tested — **2.45.40**, **2.47.0** (board-native), and
+Three QAIRT versions were tested — **2.45.40**, **2.51.40** (board-native), and
 **2.48.40** (full SDK). All three hit the **same 11 missing symbols**. The
 blocker is the **Adreno OpenCL userspace driver package**, not QAIRT, so a QAIRT
 bump cannot resolve it.
