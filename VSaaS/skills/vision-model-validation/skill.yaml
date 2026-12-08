@@ -12,7 +12,7 @@ selection:
 synapse:
   layer: "domain"
   domain: "vsaas"
-  owner: "P3 portfolio maintainers"
+  owner: "Srinivas Reddy Gudala"
   review_cadence: "Each detector, backend, model, or target-image release"
   visibility: "public"
   maturity: "pilot"
@@ -25,7 +25,14 @@ contract:
   outputs: ["Detector result", "Backend/target evidence", "Known dependency gaps"]
   negative_scope: ["Does not claim NPU execution without target evidence", "Does not download or transfer models without approval"]
   validation: ["Smoke-test output identifies detection result and exit status", "Evidence identifies model, backend, and target"]
+  failure_behavior: "Stop on missing model or backend dependencies; do not download models, alter QNN libraries or copy artifacts without approval; do not claim NPU execution without target-side evidence."
+  evidence:
+    - "Pending: no recorded target run for this skill in this repository"
 safety:
   default_mode: "non-destructive"
   requires_explicit_approval: ["Using QNN runtime paths", "Downloading or transferring a model", "Executing a target-side model", "Using a non-public image"]
   secrets_policy: "Do not store private frames, model paths, credentials, or QNN SDK artifacts in evidence."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

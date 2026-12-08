@@ -49,6 +49,21 @@ capabilities:
   - "Order the steps and carry the artifacts between them (device profile, dataset report, model folder, validation report)"
   - "Stop at the first failed gate and name the failed check"
   - "Reuse finished steps when inputs have not changed"
+contract:
+  inputs: ["Developer goal (for example: from nothing to a working gesture model)", "The host, and optionally a board the developer owns"]
+  outputs: ["device-profile.json", "dataset-report.json", "Trained model folder", "A single .onnx model", "onnx-validation.json", "mix_map.json"]
+  negative_scope:
+    - "Does not continue past a failed gate"
+    - "Does not treat a PC result as validating a Ventuno Q"
+    - "Does not implement camera or pose recognition (planned)"
+  validation:
+    - "Each step's gate passes before the next step starts"
+    - "Held-out accuracy is reported with its count"
+    - "The validation step passes parity, accuracy and latency, or names the failed check"
+  failure_behavior: "Stop at the first failed gate, report the failed check with its step number, and do not continue on an unverified result."
+  two_config_evidence:
+    - "Windows PC, clean virtual environment, 2026-11-05: steps 1 to 5 run, failures and fixes recorded under evidence/pc-run/; step 6 is design only"
+    - "Ventuno Q and real sensor data: not run"
 authority:
   source_docs: "See synapse.authoritative_docs"
   approved_tools: ["gesture_scripts/*"]
@@ -78,3 +93,7 @@ safety:
     - "Copying to a board or installing packages on it"
     - "Recording sensor data or opening a camera"
   secrets_policy: "Never persist credentials, tokens, private keys, or passwords. Read them from environment variables; redact before logging."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

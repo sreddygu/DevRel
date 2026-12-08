@@ -1,11 +1,11 @@
 ---
 name: audio-output-integration
-description: "Find a board's audio output device and available players (aplay, paplay, pw-play), measure how much delay each one adds, and pick the setting a live music path should use, for example on a Qualcomm Dragonwing IQ-8275 (IQ8) board."
+description: "Find a board's audio output device and available audio players, measure how much delay each one adds, and pick the setting a live music path should use, for example on a Qualcomm Dragonwing IQ-8275 (IQ8) board."
 ---
 
 # Board Audio Output Latency Check
 
-Find a board's audio output device and available players (aplay, paplay, pw-play), measure how much delay each one adds, and pick the setting a live music path should use, for example on a Qualcomm Dragonwing IQ-8275 (IQ8) board.
+Find a board's audio output device and available audio players, measure how much delay each one adds, and pick the setting a live music path should use, for example on a Qualcomm Dragonwing IQ-8275 (IQ8) board.
 
 ## Catalog
 
@@ -27,7 +27,7 @@ Find a board's audio output device and available players (aplay, paplay, pw-play
 
 - Which audio player should GesturDJ use on my IQ8 board?
 - Why is there a delay before sound plays on my board?
-- Measure aplay, paplay and pw-play latency on this device
+- Measure the latency of each audio player on this device
 - Is audio output working on the board?
 - List the audio sinks my board exposes and which one is the default
 - Pick the lowest-latency way to play generated music on my device

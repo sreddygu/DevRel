@@ -24,7 +24,7 @@ used for WAV generation.
 This article explains why chained inference needs batch-level evidence, how the
 gate works in practice, and which operational checks complete the validation
 story. For the execution architecture and run command, see
-`ace-step-iq8-npu-deployment-guide.md`.
+[`ace-step-iq8-npu-deployment-guide.md`](ace-step-iq8-npu-deployment-guide.md).
 
 ## The model stage being validated
 
@@ -120,7 +120,7 @@ verifying the numerical path that produced the audio.
 ## Recorded evidence for the current path
 
 The repository records the final comparison for each four-block batch in
-`ACE-Step/IQ8_NPU_WAV_STATUS.md`.
+[`ACE-Step/IQ8_NPU_WAV_STATUS.md`](../ACE-Step/IQ8_NPU_WAV_STATUS.md).
 
 | Blocks | Recorded final cosine | Result |
 | --- | ---: | --- |
@@ -248,4 +248,4 @@ evidence, and stop rather than producing an unqualified artifact.
 For GesturDJ, this process turns chained ACE-Step inference on the IQ8 from a
 single successful run into a controlled and repeatable workflow. The precise
 current evidence and operational runbook are maintained in
-`ACE-Step/IQ8_NPU_WAV_STATUS.md`.
+[`ACE-Step/IQ8_NPU_WAV_STATUS.md`](../ACE-Step/IQ8_NPU_WAV_STATUS.md).

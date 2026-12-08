@@ -37,7 +37,7 @@ References: [Delivery models](https://github.com/sreddygu/DevRel/blob/main/skill
 
 - Package my project as a public release with checksums and rollback steps
 - Promote my preview release to stable and validate the release metadata
-- Create a release-bundle.json for v1.0.0 of my starter kit and run the validator
+- Create the release bundle for v1.0.0 of my starter kit and validate it
 - Check that my release bundle has a version, license, evidence and compatibility table
 - What do I need before I publish my sample as a stable release?
 - Generate SHA-256 checksums for every archive in my release

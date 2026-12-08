@@ -43,6 +43,37 @@
           "tool": "validate_ssh_connection"
         }
       ],
+      "contract": {
+        "inputs": [
+          "Selected transport",
+          "Optional runtime-supplied transport settings"
+        ],
+        "outputs": [
+          "Doctor result",
+          "Redacted transport preview",
+          "Dated evidence record"
+        ],
+        "successCriteria": [
+          "devrel-agent doctor completes",
+          "devrel-agent preview renders the selected transport"
+        ],
+        "evidence": [
+          "Pending: no recorded target run for this skill in this repository"
+        ],
+        "recovery": "Treat missing optional device tooling as a readiness gap and report it; do not install it automatically or run the install command without approval.",
+        "approvalRequired": [
+          "Installing packages",
+          "Running devrel-agent install",
+          "Using an SSH key or bearer token"
+        ]
+      },
+      "governance": {
+        "layer": "journey",
+        "maturity": "pilot",
+        "reviewCadence": "Each EdgeAgent runtime release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",

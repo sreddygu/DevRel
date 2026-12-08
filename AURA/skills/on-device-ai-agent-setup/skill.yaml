@@ -12,7 +12,7 @@ selection:
 synapse:
   layer: "journey"
   domain: "aura"
-  owner: "P3 portfolio maintainers"
+  owner: "Srinivas Reddy Gudala"
   review_cadence: "Each AURA runtime or target-image release"
   visibility: "public"
   maturity: "pilot"
@@ -25,7 +25,14 @@ contract:
   outputs: ["Test result", "Resolved configuration", "Runtime evidence record"]
   negative_scope: ["Does not start servers or sensors by default", "Does not install optional extras without approval"]
   validation: ["pytest -q completes", "aura config reports the resolved configuration"]
+  failure_behavior: "Record failures and unavailable optional components, mark unobserved target facts as unknown, and do not start services to work around a failure."
+  evidence:
+    - "Pending: no recorded target run for this skill in this repository"
 safety:
   default_mode: "non-destructive"
   requires_explicit_approval: ["Installing packages", "Starting a service", "Opening a camera or microphone", "Connecting to a device"]
   secrets_policy: "Do not persist credentials, endpoints, model paths, or personal event data."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

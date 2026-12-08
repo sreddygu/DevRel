@@ -5,7 +5,7 @@
       "name": "roboagent-run-model",
       "displayName": "Run a QNN Model on Windows on Snapdragon",
       "owner": "sreddygu",
-      "description": "Run an ExecuTorch .pte model built for the Qualcomm AI Engine Direct (QNN) backend on a Windows on Snapdragon PC: simple operator tests with qnn_executor_runner, or large language models such as Gemma with qnn_llama_runner.",
+      "description": "Run an ExecuTorch model built for the Qualcomm AI Engine Direct (QNN) backend on a Windows on Snapdragon PC: simple operator tests, or large language models such as Gemma.",
       "agents": [
         "claude",
         "codex",
@@ -25,14 +25,42 @@
       ],
       "useCases": [
         "Run this .pte model on my Snapdragon PC",
-        "Benchmark LLM tokens per second with qnn_llama_runner",
-        "Debug a qnn_executor_runner failure",
+        "Benchmark LLM tokens per second on the NPU",
+        "Debug a failed operator test run",
         "Validate my QNN model with a simple operator test",
         "Run Gemma on the NPU of my Windows on Snapdragon laptop",
         "Why does my .pte file load but produce wrong output?"
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/RoboAgent",
+      "contract": {
+        "inputs": [
+          "A .pte model",
+          "Tokenizer and decoder model version for LLMs"
+        ],
+        "outputs": [
+          "Runner log with prefill and decode tokens per second",
+          "Generated text"
+        ],
+        "successCriteria": [
+          "qnn_executor_runner prints Model executed successfully",
+          "The generated text is read and is correct, not only the throughput lines"
+        ],
+        "evidence": [
+          "Pending: no committed run log for a specific device and QAIRT version"
+        ],
+        "recovery": "Match the symptom to the troubleshooting table (missing HTP skel or QnnHtp.dll, SDK older than the .pte, export and runner commit mismatch) and report it; do not trust a run on throughput alone.",
+        "approvalRequired": [
+          "Pointing at a different QAIRT SDK version"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each QAIRT or ExecuTorch release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",
@@ -80,6 +108,35 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/RoboAgent",
+      "contract": {
+        "inputs": [
+          "ExecuTorch source checkout",
+          "QAIRT SDK location"
+        ],
+        "outputs": [
+          "build-arm64-windows with qnn_executor_runner.exe, qnn_llama_runner.exe and qnn_multimodal_runner.exe"
+        ],
+        "successCriteria": [
+          "sysconfig.get_platform() prints win-arm64",
+          "backends/qualcomm/scripts/build.ps1 -SkipX86Windows completes and produces build-arm64-windows"
+        ],
+        "evidence": [
+          "Pending: no committed build log for a specific device and QAIRT version"
+        ],
+        "recovery": "Route around the documented known gaps instead of fixing them; report which prerequisite failed.",
+        "approvalRequired": [
+          "Installing toolchain packages",
+          "Applying the CMake source patch",
+          "Running the build"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each QAIRT or ExecuTorch release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",

@@ -66,6 +66,6 @@ References: [GesturDJ README](https://github.com/sreddygu/DevRel/blob/main/Gestu
 - Which gesture dataset should I start with?
 - Is my dataset good enough to train on, or do I need more samples per label?
 - Download the public uWave gesture dataset after showing me its license
-- Generate dataset-report.json and explain the warnings
+- Generate a dataset quality report and explain the warnings
 
 <!-- skills-hub:end -->

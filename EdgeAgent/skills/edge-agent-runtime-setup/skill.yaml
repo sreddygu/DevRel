@@ -12,7 +12,7 @@ selection:
 synapse:
   layer: "journey"
   domain: "edge-agent"
-  owner: "P3 portfolio maintainers"
+  owner: "Srinivas Reddy Gudala"
   review_cadence: "Each EdgeAgent runtime release"
   visibility: "public"
   maturity: "pilot"
@@ -25,7 +25,14 @@ contract:
   outputs: ["Doctor result", "Redacted transport preview", "Dated evidence record"]
   negative_scope: ["Does not write IDE configuration by default", "Does not install optional tooling without approval"]
   validation: ["devrel-agent doctor completes", "devrel-agent preview renders the selected transport"]
+  failure_behavior: "Treat missing optional device tooling as a readiness gap and report it; do not install it automatically or run the install command without approval."
+  evidence:
+    - "Pending: no recorded target run for this skill in this repository"
 safety:
   default_mode: "non-destructive"
   requires_explicit_approval: ["Installing packages", "Running devrel-agent install", "Using an SSH key or bearer token"]
   secrets_policy: "Accept secrets only at runtime and redact them from all output and evidence."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

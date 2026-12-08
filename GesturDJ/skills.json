@@ -5,7 +5,7 @@
       "name": "audio-output-integration",
       "displayName": "Board Audio Output Latency Check",
       "owner": "sreddygu",
-      "description": "Find a board's audio output device and available players (aplay, paplay, pw-play), measure how much delay each one adds, and pick the setting a live music path should use, for example on a Qualcomm Dragonwing IQ-8275 (IQ8) board.",
+      "description": "Find a board's audio output device and available audio players, measure how much delay each one adds, and pick the setting a live music path should use, for example on a Qualcomm Dragonwing IQ-8275 (IQ8) board.",
       "agents": [
         "claude",
         "codex",
@@ -26,13 +26,41 @@
       "useCases": [
         "Which audio player should GesturDJ use on my IQ8 board?",
         "Why is there a delay before sound plays on my board?",
-        "Measure aplay, paplay and pw-play latency on this device",
+        "Measure the latency of each audio player on this device",
         "Is audio output working on the board?",
         "List the audio sinks my board exposes and which one is the default",
         "Pick the lowest-latency way to play generated music on my device"
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "contract": {
+        "inputs": [
+          "Board or host to probe",
+          "Number of runs per setting (default 5)"
+        ],
+        "outputs": [
+          "audio-output-probe.json: sinks, players, per-setting overhead in ms, best setting"
+        ],
+        "successCriteria": [
+          "Every probed setting reports its exit codes",
+          "A best setting is named only from settings that exited 0"
+        ],
+        "evidence": [
+          "Qualcomm IQ8 board, 2026-11-10: aplay, paplay and pw-play at default and 40 ms buffer, 5 runs each; best aplay 40 ms at 112 ms median overhead, max 134 ms (evidence/iq8-run/audio-output-probe.json)",
+          "Same board, driver level (ALSA PCM status polled until RUNNING), cold device, 6 runs each: pw-play 236 ms median / 249 ms max, aplay 237 / 241 ms, paplay 280 / 288 ms; warm floor 52.7 ms (evidence/iq8-run/hw-latency.json)",
+          "Warm stream (pw-cat kept open, 48 kHz, pipe capped), 3 runs of 12 into a null sink: p50 37 to 38 ms, p95 44 to 48 ms, max 59 ms; a player started per gesture 116 to 132 ms p50, 145 to 152 ms p95 (evidence/iq8-run/warm-stream.json)",
+          "Speaker level: not possible, no speaker or microphone attached (a tone played was not heard by the microphone)",
+          "Ventuno Q: not run"
+        ],
+        "recovery": "Report which player failed and its exit code; do not name a best setting from failed runs; ask the developer to check the speaker, cable and routing."
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime major release or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",
@@ -89,6 +117,49 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "contract": {
+        "dependencies": [
+          "gesture-dataset-preparation",
+          "gesture-model-training-and-evaluation",
+          "model-export-and-deployment",
+          "on-device-gesture-validation"
+        ],
+        "inputs": [
+          "Developer goal (for example: from nothing to a working gesture model)",
+          "The host, and optionally a board the developer owns"
+        ],
+        "outputs": [
+          "device-profile.json",
+          "dataset-report.json",
+          "Trained model folder",
+          "A single .onnx model",
+          "onnx-validation.json",
+          "mix_map.json"
+        ],
+        "successCriteria": [
+          "Each step's gate passes before the next step starts",
+          "Held-out accuracy is reported with its count",
+          "The validation step passes parity, accuracy and latency, or names the failed check"
+        ],
+        "evidence": [
+          "Windows PC, clean virtual environment, 2026-11-05: steps 1 to 5 run, failures and fixes recorded under evidence/pc-run/; step 6 is design only",
+          "Ventuno Q and real sensor data: not run"
+        ],
+        "recovery": "Stop at the first failed gate, report the failed check with its step number, and do not continue on an unverified result.",
+        "approvalRequired": [
+          "Downloading datasets or packages",
+          "Writing into a folder that already has files",
+          "Copying to a board or installing packages on it",
+          "Recording sensor data or opening a camera"
+        ]
+      },
+      "governance": {
+        "layer": "journey",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime or PyTorch major release, or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",
@@ -142,10 +213,42 @@
         "Which gesture dataset should I start with?",
         "Is my dataset good enough to train on, or do I need more samples per label?",
         "Download the public uWave gesture dataset after showing me its license",
-        "Generate dataset-report.json and explain the warnings"
+        "Generate a dataset quality report and explain the warnings"
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "contract": {
+        "inputs": [
+          "Source choice: synthetic | public download | own capture",
+          "Gesture labels",
+          "Output folder (absolute path)"
+        ],
+        "outputs": [
+          "Dataset folder DATASET_ROOT/<label>/*.csv",
+          "dataset-report.json from check-dataset",
+          "A decision: usable | needs more data | not usable, with reasons"
+        ],
+        "successCriteria": [
+          "check-dataset exits 0: at least 2 labels, each with at least 5 samples, no NaN/inf",
+          "Warnings (fewer than 20 samples per label, imbalance above 3x, flat series) are shown to the developer, not hidden"
+        ],
+        "evidence": [
+          "PC (Windows ARM64 host, x64 Python 3.10 under emulation, clean venv), 2026-11-05: synthetic dataset 3 labels x 50 samples, lengths 60-160, check-dataset ok=true (evidence/pc-run/dataset-report.json)",
+          "Second configuration: not run (public dataset download unverified; no real IMU capture yet)"
+        ],
+        "recovery": "Report the exact check that failed and the file; do not delete or edit the developer's data; ask whether to collect more.",
+        "approvalRequired": [
+          "Downloading a public dataset (show source and license first)",
+          "Writing into a folder that already has files"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime or PyTorch major release, or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.2.0",
@@ -196,6 +299,43 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "contract": {
+        "dependencies": [
+          "gesture-dataset-preparation"
+        ],
+        "inputs": [
+          "Dataset folder",
+          "Approach: sklearn baseline | PyTorch",
+          "Output folder",
+          "Seed (default 0)",
+          "Held-out fraction (default 0.2)"
+        ],
+        "outputs": [
+          "sklearn: gesture_model.joblib + gesture_labels.json",
+          "PyTorch: gesture_model.pt + gesture_config.json + gesture_labels.json",
+          "Held-out accuracy with its sample count",
+          "A decision: deploy | collect more data | change approach"
+        ],
+        "successCriteria": [
+          "Held-out accuracy and held-out sample count are both reported",
+          "The PyTorch path is used if the model is going to a board (only that path exports to ONNX)"
+        ],
+        "evidence": [
+          "PC (Windows ARM64 host, x64 Python 3.10 under emulation, clean venv), 2026-11-05: sklearn held-out accuracy 0.70, PyTorch test_acc 1.000 on 30 held-out samples, 20 epochs (evidence/pc-run/04a_train_sklearn.log, 04b_train_pytorch.log)",
+          "Second configuration: not run (no real IMU data; no Ventuno Q training, which is not intended)"
+        ],
+        "recovery": "Report the traceback tail and which approach failed; do not retry with different settings silently.",
+        "approvalRequired": [
+          "Overwriting an existing model folder"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime or PyTorch major release, or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.2.0",
@@ -245,6 +385,40 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "contract": {
+        "dependencies": [
+          "gesture-model-training-and-evaluation"
+        ],
+        "inputs": [
+          "Output folder with gesture_model.pt, gesture_config.json, gesture_labels.json",
+          "Target: PC | Ventuno Q (copying is a separate approved step)"
+        ],
+        "outputs": [
+          "gesture_model.onnx as ONE self-contained file",
+          "The package list: gesture_model.onnx, gesture_config.json, gesture_labels.json, predict_gesture_onnx.py, gesture_preprocess.py, gesture_io.py"
+        ],
+        "successCriteria": [
+          "gesture_model.onnx exists and no gesture_model.onnx.data side file remains",
+          "The model loads and predicts in an environment with only numpy and onnxruntime"
+        ],
+        "evidence": [
+          "PC (Windows ARM64 host, x64 Python 3.10 under emulation, clean venv), 2026-11-05: export OK after four fixes, single file 163 KB, torch-free predict OK (evidence/pc-run/05_export_onnx.log, 10_predict_without_torch_AFTER_FIX.log)",
+          "Second configuration, Qualcomm IQ8 (aarch64, Qualcomm Linux 2.0, Python 3.14.4, onnxruntime 1.31.1 in a venv, no torch), 2026-11-10: the same model loads and predicts; logits match the PC on 150 samples within 2.4e-07 (evidence/iq8-run/cross-machine-parity.json)",
+          "Ventuno Q: not run (Ubuntu, aarch64; onnxruntime wheel availability unverified)"
+        ],
+        "recovery": "Report the first error line; map it to a known failure mode below or say it is unknown; do not edit the model or the export settings silently.",
+        "approvalRequired": [
+          "Copying files to a board",
+          "Installing packages on a board"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime or PyTorch major release, or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.2.0",
@@ -307,6 +481,40 @@
           "tool": "get_active_device"
         }
       ],
+      "contract": {
+        "inputs": [
+          "Board address and host key (environment variables)",
+          "Qualified ACE-Step contexts",
+          "The documented instrumental smoke request"
+        ],
+        "outputs": [
+          "NPU preflight result: firmware state, runtime libraries, context readiness, abort count, and stale-server state",
+          "Six-batch ACE-Step smoke-validation result"
+        ],
+        "successCriteria": [
+          "cdsp (NPU firmware) reports running",
+          "All six qualified ACE-Step batches are available",
+          "No ACE-Step server is already running",
+          "The smoke run completes all six batches without an external abort"
+        ],
+        "evidence": [
+          "Qualcomm IQ8 board (HTP v75), 2026-11-20: cdsp running and zero external aborts before generation (ACE-Step/IQ8_NPU_WAV_STATUS.md)",
+          "Same board: the six ACE-Step batches all exceeded the 0.999 cosine gate during the qualified 27-step run (ACE-Step/IQ8_NPU_WAV_STATUS.md)",
+          "Ventuno Q (same Dragonwing IQ8 family on its product page): not run"
+        ],
+        "recovery": "Stop at the first failed check and name it; if a stale dit_server exists or the load hangs, say the NPU may be wedged and that only a reboot clears it, and ask before rebooting.",
+        "approvalRequired": [
+          "Rebooting a board",
+          "Copying runtime files to a board"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime major release or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",
@@ -363,6 +571,41 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/GesturDJ",
+      "contract": {
+        "dependencies": [
+          "music-model-npu-deployment"
+        ],
+        "inputs": [
+          "Qualified ACE-Step contexts",
+          "The static-shape instrumental test request",
+          "Cosine threshold (0.999)"
+        ],
+        "outputs": [
+          "Cosine similarity for each of six batches",
+          "A qualified or failed verdict"
+        ],
+        "successCriteria": [
+          "Every batch has cosine at least 0.999",
+          "The request uses the qualified static tensor shapes",
+          "The run completes with zero external-abort events"
+        ],
+        "evidence": [
+          "Qualcomm IQ8, 2026-11-20: all six ACE-Step batches exceeded 0.999 cosine during the qualified 27-step instrumental run (ACE-Step/IQ8_NPU_WAV_STATUS.md)",
+          "ACE-Step static contexts: only the documented tensor shapes and instrumental condition are qualified (ACE-Step/README.md)",
+          "Ventuno Q: not run"
+        ],
+        "recovery": "Below 0.999, name the failed batch and do not generate a song.",
+        "approvalRequired": [
+          "Rebooting a board"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime major release or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",
@@ -425,6 +668,40 @@
           "tool": "validate_ssh_connection"
         }
       ],
+      "contract": {
+        "dependencies": [
+          "model-export-and-deployment"
+        ],
+        "inputs": [
+          "Model folder",
+          "Dataset folder",
+          "Seed and held-out fraction used in training",
+          "Latency budget for recognition alone (default 50 ms of the 200 ms gesture-to-sound budget)"
+        ],
+        "outputs": [
+          "onnx-validation.json: held-out accuracy (with sample count), parity (max abs logit difference), latency p50/p95/max",
+          "A verdict: pass | fail, naming the failed check"
+        ],
+        "successCriteria": [
+          "parity max abs logit difference <= 1e-3 (skipped with --no_parity where torch is absent; say it was skipped)",
+          "held-out accuracy computed with the same seed/split as training and reported with its sample count",
+          "latency p95 <= budget over at least 300 single-sample runs including preprocessing"
+        ],
+        "evidence": [
+          "PC (Windows ARM64 host, x64 Python 3.10 under emulation, clean venv), 2026-11-05: parity 1.19e-06, held-out accuracy 1.0 on 30 samples, latency p50 0.17 ms / p95 0.75 ms against a 50 ms budget (evidence/pc-run/onnx-validation.json)",
+          "PC torch-free environment (numpy + onnxruntime only), 2026-11-05: parity skipped, accuracy 1.0, p95 0.31 ms (evidence/pc-run/onnx-validation-torchfree.json)",
+          "Qualcomm IQ8 board (aarch64, Qualcomm Linux 2.0, Python 3.14.4, ONNX Runtime 1.31.1, no torch), 2026-11-10: parity skipped, accuracy 1.0 on 30 samples, latency p50 0.228 ms / p95 0.282 ms against a 50 ms budget (evidence/iq8-run/onnx-validation.json)",
+          "Ventuno Q: not run"
+        ],
+        "recovery": "Report which check failed with its number; a parity failure blocks deployment; do not loosen the tolerance or budget to pass."
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "proposed",
+        "reviewCadence": "Each ONNX Runtime or PyTorch major release, or Ventuno Q image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.2.0",

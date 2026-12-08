@@ -76,3 +76,7 @@ safety:
     - "Downloading a public dataset (show source and license first)"
     - "Writing into a folder that already has files"
   secrets_policy: "Never persist credentials, tokens, private keys, or passwords. Read them from environment variables; redact before logging."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

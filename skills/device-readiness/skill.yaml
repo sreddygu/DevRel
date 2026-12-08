@@ -9,7 +9,7 @@ language: "en"
 synapse:
   layer: "domain"
   domain: "shared-skills"
-  owner: "Project maintainers"
+  owner: "Srinivas Reddy Gudala"
   review_cadence: "Each device image, SDK, or runtime release"
   visibility: "public"
   maturity: "pilot"
@@ -18,7 +18,18 @@ contract:
   inputs: ["Publicly obtainable device", "Project compatibility declaration", "Output path"]
   outputs: ["Dated readiness record", "Supported or unsupported target result"]
   negative_scope: ["Does not change device configuration by default", "Does not claim support without target evidence"]
+  validation:
+    - "Only read-only discovery and documented smoke checks run by default"
+    - "Observed environment is compared with the compatibility declaration and mismatches are named"
+    - "A dated, redacted readiness record is written"
+  failure_behavior: "Stop, report the failed condition and its recovery path; never claim device support from a host-side result alone."
+  evidence:
+    - "Pending: no readiness record committed for a specific device yet"
 safety:
   default_mode: "non-destructive"
   requires_explicit_approval: ["Installing device packages", "Copying models", "Capturing sensors", "Opening a camera", "Flashing firmware", "Changing network configuration"]
   secrets_policy: "Do not persist device credentials, private keys, or private endpoints."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

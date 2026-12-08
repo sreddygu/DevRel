@@ -68,8 +68,8 @@ References: [RoboAgent README](https://github.com/sreddygu/DevRel/blob/main/Robo
 ## Example prompts
 
 - Run this .pte model on my Snapdragon PC
-- Benchmark LLM tokens per second with qnn_llama_runner
-- Debug a qnn_executor_runner failure
+- Benchmark LLM tokens per second on the NPU
+- Debug a failed operator test run
 - Validate my QNN model with a simple operator test
 - Run Gemma on the NPU of my Windows on Snapdragon laptop
 - Why does my .pte file load but produce wrong output?

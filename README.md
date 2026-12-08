@@ -47,7 +47,7 @@ must have a self-explanatory name and description (acronyms such as AURA, NPU an
 QNN expanded on first use), at least five example prompts, and declared
 compatibility (devkits, target OS, host OS). The same compatibility table and
 example prompts are written into every published `SKILL.md`.
-[`skills-synapse.json`](skills-synapse.json) is the single inventory of all listed skills
+[`skills-dev-rel.json`](skills-dev-rel.json) is the single inventory of all listed skills
 (project, manifest, metadata page and full entry), generated from the per-project
 `skills.json` files so it cannot drift. Run
 `python tools/skills_hub_manifest.py --check` before opening a catalog PR; it fails if the inventory is stale.

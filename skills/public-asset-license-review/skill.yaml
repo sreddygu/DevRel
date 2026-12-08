@@ -9,7 +9,7 @@ language: "en"
 synapse:
   layer: "domain"
   domain: "shared-skills"
-  owner: "Project maintainers"
+  owner: "Srinivas Reddy Gudala"
   review_cadence: "Before every release and when any asset changes"
   visibility: "public"
   maturity: "pilot"
@@ -18,6 +18,16 @@ contract:
   inputs: ["Asset inventory", "Source and license information"]
   outputs: ["Redistribution decision", "Public retrieval instructions", "License notes"]
   negative_scope: ["Does not provide legal advice", "Does not redistribute restricted assets"]
+  validation:
+    - "Every asset has a source, version, checksum and license or terms entry"
+    - "Every asset is marked redistributable, download-by-user, evaluation-only, prohibited or unresolved"
+  failure_behavior: "Label the asset unresolved and stop distribution; never infer redistribution rights from public availability."
+  evidence:
+    - "Pending: no reviewed asset inventory recorded yet"
 safety:
   default_mode: "non-destructive"
   secrets_policy: "Never package credentials, private certificates, internal builds, or private URLs."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"
