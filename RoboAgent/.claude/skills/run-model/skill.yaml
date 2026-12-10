@@ -1,0 +1,40 @@
+schema_version: "1.0"
+id: "roboagent-run-model"
+name: "Run a QNN Model on Windows on Snapdragon"
+version: "0.1.0"
+description: "Run a QNN .pte model on a Windows on Snapdragon PC: simple operator tests or LLMs."
+entrypoint: "SKILL.md"
+kind: "domain-skill"
+language: "en"
+synapse:
+  layer: "domain"
+  domain: "roboagent"
+  owner: "Srinivas Reddy Gudala"
+  review_cadence: "Each QAIRT or ExecuTorch release"
+  visibility: "public"
+  maturity: "proposed"
+  supported_versions: ["Snapdragon X (SC8380XP) Windows on ARM", "QAIRT 2.51"]
+  developer_journey_stage: ["enablement", "platform-experience"]
+  dependencies: []
+  authoritative_docs: ["../../../README.md"]
+contract:
+  prerequisites: ["A completed roboagent-setup build", "QNN_SDK_ROOT, Path and ADSP_LIBRARY_PATH set"]
+  inputs: ["A .pte model", "Tokenizer and decoder model version for LLMs"]
+  outputs: ["Runner log with prefill and decode tokens per second", "Generated text"]
+  negative_scope:
+    - "Does not export or compile models"
+    - "Does not treat healthy tokens per second as proof the output is correct"
+  validation:
+    - "qnn_executor_runner prints Model executed successfully"
+    - "The generated text is read and is correct, not only the throughput lines"
+  failure_behavior: "Match the symptom to the troubleshooting table (missing HTP skel or QnnHtp.dll, SDK older than the .pte, export and runner commit mismatch) and report it; do not trust a run on throughput alone."
+  evidence:
+    - "Pending: no committed run log for a specific device and QAIRT version"
+safety:
+  default_mode: "non-destructive"
+  requires_explicit_approval: ["Pointing at a different QAIRT SDK version"]
+  secrets_policy: "Never persist credentials, tokens, private keys, or private endpoints."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

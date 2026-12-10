@@ -74,3 +74,7 @@ safety:
   requires_explicit_approval:
     - "Overwriting an existing model folder"
   secrets_policy: "Never persist credentials, tokens, private keys, or passwords. Read them from environment variables; redact before logging."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

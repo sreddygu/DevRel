@@ -76,3 +76,7 @@ safety:
   default_mode: "non-destructive"
   requires_explicit_approval: ["Rebooting a board", "Copying runtime files to a board"]
   secrets_policy: "Never persist credentials, tokens, private keys, or passwords. Read them from environment variables; redact before logging."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

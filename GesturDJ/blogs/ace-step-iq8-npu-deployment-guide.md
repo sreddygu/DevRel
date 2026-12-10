@@ -22,7 +22,7 @@ generating a 10.031021-second stereo WAV from an instrumental prompt.
 
 This article explains the deployment design, the supported operating envelope,
 and the workflow for producing an audio file. A companion article,
-`ace-step-iq8-npu-validation-guide.md`, explains how the NPU path is validated
+[`ace-step-iq8-npu-validation-guide.md`](ace-step-iq8-npu-validation-guide.md), explains how the NPU path is validated
 before it is used for a generation run.
 
 ## Who this is for
@@ -136,9 +136,9 @@ target.
 
 Before attempting a run, prepare the project and the board connection.
 
-1. Use the ACE-Step environment documented in `ACE-Step/README.md`.
+1. Use the ACE-Step environment documented in [`ACE-Step/README.md`](../ACE-Step/README.md).
 2. Establish the authenticated SSH ControlMaster connection described in
-   `ACE-Step/IQ8_SSH_RUNBOOK.md`.
+   [`ACE-Step/IQ8_SSH_RUNBOOK.md`](../ACE-Step/IQ8_SSH_RUNBOOK.md).
 3. Keep IQ8 credentials in environment variables or the authenticated session;
    do not write credentials into scripts, notebooks, or repository files.
 4. Confirm that the expected NPU contexts and runner files are present.
@@ -148,10 +148,10 @@ The relevant integration files are intentionally easy to locate:
 
 | File | Responsibility |
 | --- | --- |
-| `data/src/acestep/iq8_npu_bridge.py` | Transfers live tensors through the chained IQ8 contexts. |
+| [`data/src/acestep/iq8_npu_bridge.py`](https://github.com/sreddygu/ACE-Step/blob/ae69f46c8a790e27937e89099a38fb805882dcda/acestep/iq8_npu_bridge.py) | Transfers live tensors through the chained IQ8 contexts. |
 | `data/iq8/runner/ace_step_iq8_infer.py` | Orchestrates inference and writes the WAV output. |
 | `data/iq8/runner/run_iq8_controlmaster_wav.sh` | Launches an authenticated run from WSL. |
-| `IQ8_NPU_WAV_STATUS.md` | Records validated settings and operational checks. |
+| [`IQ8_NPU_WAV_STATUS.md`](../ACE-Step/IQ8_NPU_WAV_STATUS.md) | Records validated settings and operational checks. |
 
 ## Generate a qualified WAV
 
@@ -224,7 +224,7 @@ generated example.
 ### Ignoring board-health signals
 
 An NPU issue can appear outside the Python process. Pair application-level
-success checks with the board-health checks in `IQ8_NPU_WAV_STATUS.md`.
+success checks with the board-health checks in [`IQ8_NPU_WAV_STATUS.md`](../ACE-Step/IQ8_NPU_WAV_STATUS.md).
 
 ## Extending the deployment
 

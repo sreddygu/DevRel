@@ -1,0 +1,41 @@
+schema_version: "1.0"
+id: "roboagent-setup"
+name: "ExecuTorch QNN Build Setup on Windows on Snapdragon"
+version: "0.1.0"
+description: "Set up the ExecuTorch + QNN backend build environment natively on a Windows on Snapdragon ARM64 PC (no cross-compile, no adb)."
+entrypoint: "SKILL.md"
+kind: "domain-skill"
+language: "en"
+synapse:
+  layer: "domain"
+  domain: "roboagent"
+  owner: "Srinivas Reddy Gudala"
+  review_cadence: "Each QAIRT or ExecuTorch release"
+  visibility: "public"
+  maturity: "proposed"
+  supported_versions: ["Snapdragon X (SC8380XP) Windows on ARM", "QAIRT 2.51"]
+  developer_journey_stage: ["enablement", "platform-experience"]
+  dependencies: []
+  authoritative_docs: ["../../../README.md"]
+contract:
+  prerequisites: ["Snapdragon X Windows on ARM PC", "QAIRT SDK installed"]
+  inputs: ["ExecuTorch source checkout", "QAIRT SDK location"]
+  outputs: ["build-arm64-windows with qnn_executor_runner.exe, qnn_llama_runner.exe and qnn_multimodal_runner.exe"]
+  negative_scope:
+    - "Does not cross-compile or use adb"
+    - "Does not export or compile local LLMs on this device (export on an x86_64 host)"
+    - "Does not build the full pip wheel"
+  validation:
+    - "sysconfig.get_platform() prints win-arm64"
+    - "backends/qualcomm/scripts/build.ps1 -SkipX86Windows completes and produces build-arm64-windows"
+  failure_behavior: "Route around the documented known gaps instead of fixing them; report which prerequisite failed."
+  evidence:
+    - "Pending: no committed build log for a specific device and QAIRT version"
+safety:
+  default_mode: "non-destructive"
+  requires_explicit_approval: ["Installing toolchain packages", "Applying the CMake source patch", "Running the build"]
+  secrets_policy: "Never persist credentials, tokens, private keys, or private endpoints."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

@@ -39,6 +39,42 @@
           "tool": "get_active_device"
         }
       ],
+      "contract": {
+        "dependencies": [
+          "device-readiness"
+        ],
+        "inputs": [
+          "Model and backend settings",
+          "Approved frame",
+          "Optional approved target"
+        ],
+        "outputs": [
+          "Detector result",
+          "Backend/target evidence",
+          "Known dependency gaps"
+        ],
+        "successCriteria": [
+          "Smoke-test output identifies detection result and exit status",
+          "Evidence identifies model, backend, and target"
+        ],
+        "evidence": [
+          "Pending: no recorded target run for this skill in this repository"
+        ],
+        "recovery": "Stop on missing model or backend dependencies; do not download models, alter QNN libraries or copy artifacts without approval; do not claim NPU execution without target-side evidence.",
+        "approvalRequired": [
+          "Using QNN runtime paths",
+          "Downloading or transferring a model",
+          "Executing a target-side model",
+          "Using a non-public image"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "pilot",
+        "reviewCadence": "Each detector, backend, model, or target-image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",

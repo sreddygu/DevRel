@@ -27,7 +27,7 @@
       "name": "release-bundle-preparation",
       "displayName": "Public Release Bundle Preparation",
       "owner": "sreddygu",
-      "description": "Prepare and validate a public release bundle for a sample project: semantic version, release channel, compatibility data, validation evidence, SHA-256 checksums, approval gates and rollback instructions, checked with a bundled validator script.",
+      "description": "Prepare and validate a public release bundle for a sample project: semantic version, release channel, compatibility data, validation evidence, SHA-256 checksums, approval gates and rollback instructions, checked by an automated validator.",
       "agents": [
         "claude",
         "codex",
@@ -45,7 +45,7 @@
       "useCases": [
         "Package my project as a public release with checksums and rollback steps",
         "Promote my preview release to stable and validate the release metadata",
-        "Create a release-bundle.json for v1.0.0 of my starter kit and run the validator",
+        "Create the release bundle for v1.0.0 of my starter kit and validate it",
         "Check that my release bundle has a version, license, evidence and compatibility table",
         "What do I need before I publish my sample as a stable release?",
         "Generate SHA-256 checksums for every archive in my release",
@@ -53,6 +53,36 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/skills",
+      "contract": {
+        "dependencies": [
+          "public-asset-license-review"
+        ],
+        "inputs": [
+          "Source revision",
+          "Release assets",
+          "Evidence",
+          "Compatibility matrix"
+        ],
+        "outputs": [
+          "Validated release-bundle.json",
+          "Immutable public release checklist"
+        ],
+        "successCriteria": [
+          "scripts/validate_release_bundle.py exits 0 on release-bundle.json",
+          "Every published binary or archive has a SHA-256 value"
+        ],
+        "evidence": [
+          "Pending: no published release has been prepared with this skill yet"
+        ],
+        "recovery": "Block release promotion and name the missing item (evidence, license status, redistribution right, or an internal-account dependency); do not publish."
+      },
+      "governance": {
+        "layer": "journey",
+        "maturity": "pilot",
+        "reviewCadence": "Each public release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "1.0.0",
@@ -107,6 +137,32 @@
       ],
       "license": "Apache-2.0",
       "homepage": "https://github.com/sreddygu/DevRel/tree/main/skills",
+      "contract": {
+        "inputs": [
+          "Asset inventory",
+          "Source and license information"
+        ],
+        "outputs": [
+          "Redistribution decision",
+          "Public retrieval instructions",
+          "License notes"
+        ],
+        "successCriteria": [
+          "Every asset has a source, version, checksum and license or terms entry",
+          "Every asset is marked redistributable, download-by-user, evaluation-only, prohibited or unresolved"
+        ],
+        "evidence": [
+          "Pending: no reviewed asset inventory recorded yet"
+        ],
+        "recovery": "Label the asset unresolved and stop distribution; never infer redistribution rights from public availability."
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "pilot",
+        "reviewCadence": "Before every release and when any asset changes",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "1.0.0",
@@ -162,6 +218,41 @@
           "tool": "get_active_device"
         }
       ],
+      "contract": {
+        "inputs": [
+          "Publicly obtainable device",
+          "Project compatibility declaration",
+          "Output path"
+        ],
+        "outputs": [
+          "Dated readiness record",
+          "Supported or unsupported target result"
+        ],
+        "successCriteria": [
+          "Only read-only discovery and documented smoke checks run by default",
+          "Observed environment is compared with the compatibility declaration and mismatches are named",
+          "A dated, redacted readiness record is written"
+        ],
+        "evidence": [
+          "Pending: no readiness record committed for a specific device yet"
+        ],
+        "recovery": "Stop, report the failed condition and its recovery path; never claim device support from a host-side result alone.",
+        "approvalRequired": [
+          "Installing device packages",
+          "Copying models",
+          "Capturing sensors",
+          "Opening a camera",
+          "Flashing firmware",
+          "Changing network configuration"
+        ]
+      },
+      "governance": {
+        "layer": "domain",
+        "maturity": "pilot",
+        "reviewCadence": "Each device image, SDK, or runtime release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "1.0.0",

@@ -1,11 +1,11 @@
 ---
 name: release-bundle-preparation
-description: "Prepare and validate a public release bundle for a sample project: semantic version, release channel, compatibility data, validation evidence, SHA-256 checksums, approval gates and rollback instructions, checked with a bundled validator script."
+description: "Prepare and validate a public release bundle for a sample project: semantic version, release channel, compatibility data, validation evidence, SHA-256 checksums, approval gates and rollback instructions, checked by an automated validator."
 ---
 
 # Public Release Bundle Preparation
 
-Prepare and validate a public release bundle for a sample project: semantic version, release channel, compatibility data, validation evidence, SHA-256 checksums, approval gates and rollback instructions, checked with a bundled validator script.
+Prepare and validate a public release bundle for a sample project: semantic version, release channel, compatibility data, validation evidence, SHA-256 checksums, approval gates and rollback instructions, checked by an automated validator.
 
 ## Catalog
 
@@ -26,7 +26,7 @@ Prepare and validate a public release bundle for a sample project: semantic vers
 
 - Package my project as a public release with checksums and rollback steps
 - Promote my preview release to stable and validate the release metadata
-- Create a release-bundle.json for v1.0.0 of my starter kit and run the validator
+- Create the release bundle for v1.0.0 of my starter kit and validate it
 - Check that my release bundle has a version, license, evidence and compatibility table
 - What do I need before I publish my sample as a stable release?
 - Generate SHA-256 checksums for every archive in my release

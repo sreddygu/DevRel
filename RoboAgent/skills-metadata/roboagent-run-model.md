@@ -1,11 +1,11 @@
 ---
 name: roboagent-run-model
-description: "Run an ExecuTorch .pte model built for the Qualcomm AI Engine Direct (QNN) backend on a Windows on Snapdragon PC: simple operator tests with qnn_executor_runner, or large language models such as Gemma with qnn_llama_runner."
+description: "Run an ExecuTorch model built for the Qualcomm AI Engine Direct (QNN) backend on a Windows on Snapdragon PC: simple operator tests, or large language models such as Gemma."
 ---
 
 # Run a QNN Model on Windows on Snapdragon
 
-Run an ExecuTorch .pte model built for the Qualcomm AI Engine Direct (QNN) backend on a Windows on Snapdragon PC: simple operator tests with qnn_executor_runner, or large language models such as Gemma with qnn_llama_runner.
+Run an ExecuTorch model built for the Qualcomm AI Engine Direct (QNN) backend on a Windows on Snapdragon PC: simple operator tests, or large language models such as Gemma.
 
 ## Catalog
 
@@ -26,8 +26,8 @@ Run an ExecuTorch .pte model built for the Qualcomm AI Engine Direct (QNN) backe
 ## Use Cases
 
 - Run this .pte model on my Snapdragon PC
-- Benchmark LLM tokens per second with qnn_llama_runner
-- Debug a qnn_executor_runner failure
+- Benchmark LLM tokens per second on the NPU
+- Debug a failed operator test run
 - Validate my QNN model with a simple operator test
 - Run Gemma on the NPU of my Windows on Snapdragon laptop
 - Why does my .pte file load but produce wrong output?

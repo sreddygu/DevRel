@@ -9,7 +9,7 @@ language: "en"
 synapse:
   layer: "journey"
   domain: "shared-skills"
-  owner: "Project maintainers"
+  owner: "Srinivas Reddy Gudala"
   review_cadence: "Each public release"
   visibility: "public"
   maturity: "pilot"
@@ -20,6 +20,16 @@ contract:
   inputs: ["Source revision", "Release assets", "Evidence", "Compatibility matrix"]
   outputs: ["Validated release-bundle.json", "Immutable public release checklist"]
   negative_scope: ["Does not publish private assets", "Does not approve unreviewed licenses"]
+  validation:
+    - "scripts/validate_release_bundle.py exits 0 on release-bundle.json"
+    - "Every published binary or archive has a SHA-256 value"
+  failure_behavior: "Block release promotion and name the missing item (evidence, license status, redistribution right, or an internal-account dependency); do not publish."
+  evidence:
+    - "Pending: no published release has been prepared with this skill yet"
 safety:
   default_mode: "non-destructive"
   secrets_policy: "Do not include credentials, tokens, internal URLs, or private endpoints in release assets or manifests."
+governance:
+  catalog_ready: true
+  catalog_published: false
+  publish_gate: "Skills Hub catalog PR"

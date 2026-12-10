@@ -105,3 +105,8 @@ GesturDJ/ACE-Step/xelite_qnn_runner/build-host/
 *.npy
 *.npz
 
+
+# Office lock files and the retired inventory name (now dev-rel-skills.json)
+~$*
+skills-synapse.json
+skills-dev-rel.json

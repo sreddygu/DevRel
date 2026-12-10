@@ -42,6 +42,38 @@
           "tool": "get_active_device"
         }
       ],
+      "contract": {
+        "inputs": [
+          "Required AURA milestone",
+          "Optional approved target details"
+        ],
+        "outputs": [
+          "Test result",
+          "Resolved configuration",
+          "Runtime evidence record"
+        ],
+        "successCriteria": [
+          "pytest -q completes",
+          "aura config reports the resolved configuration"
+        ],
+        "evidence": [
+          "Pending: no recorded target run for this skill in this repository"
+        ],
+        "recovery": "Record failures and unavailable optional components, mark unobserved target facts as unknown, and do not start services to work around a failure.",
+        "approvalRequired": [
+          "Installing packages",
+          "Starting a service",
+          "Opening a camera or microphone",
+          "Connecting to a device"
+        ]
+      },
+      "governance": {
+        "layer": "journey",
+        "maturity": "pilot",
+        "reviewCadence": "Each AURA runtime or target-image release",
+        "catalogReady": true,
+        "catalogPublished": false
+      },
       "versions": [
         {
           "version": "0.1.0",

@@ -118,7 +118,7 @@ References: [GesturDJ README](https://github.com/sreddygu/DevRel/blob/main/Gestu
 
 - Which audio player should GesturDJ use on my IQ8 board?
 - Why is there a delay before sound plays on my board?
-- Measure aplay, paplay and pw-play latency on this device
+- Measure the latency of each audio player on this device
 - Is audio output working on the board?
 - List the audio sinks my board exposes and which one is the default
 - Pick the lowest-latency way to play generated music on my device
