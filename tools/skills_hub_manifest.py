@@ -628,7 +628,7 @@ def validate(folder, label, manifest):
     return problems
 
 
-AGGREGATE = ROOT / "dev-rel-skill.json"
+AGGREGATE = ROOT / "dev-rel-skills.json"
 
 
 def aggregate(loaded):
@@ -677,7 +677,7 @@ def main():
     if check_only:
         current = AGGREGATE.read_text(encoding="utf-8-sig").replace("\r\n", "\n") if AGGREGATE.is_file() else None
         if current != text:
-            problems.append("dev-rel-skill.json is missing or stale; run tools/skills_hub_manifest.py")
+            problems.append("dev-rel-skills.json is missing or stale; run tools/skills_hub_manifest.py")
     else:
         AGGREGATE.write_text(text, encoding="utf-8", newline="\n")
     print(f"{total} skills checked, {len(problems)} problem(s)")

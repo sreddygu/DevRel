@@ -18,7 +18,7 @@ Synapse Skills packages engineering know-how as reusable skills that an AI agent
 | --- | --- |
 | Catalog | 16 skills across shared, AURA, EdgeAgent, GesturDJ, RoboAgent and VSaaS |
 | Generator and validator | `tools/skills_hub_manifest.py` builds and checks every `skills.json` |
-| Single inventory | [`dev-rel-skill.json`](../dev-rel-skill.json) lists every skill in one file |
+| Single inventory | [`dev-rel-skills.json`](../dev-rel-skills.json) lists every skill in one file |
 | Triggers | 6 board-side skills surface after the matching Hub tool runs |
 | Quality bar | Plain-language names, at least 6 use cases with example prompts, no internal terms, compatibility declared only where evidence supports it |
 
@@ -26,7 +26,7 @@ Run the check with `python tools/skills_hub_manifest.py --check`.
 
 ## Skill map
 
-Every skill in [`dev-rel-skill.json`](../dev-rel-skill.json), grouped by project. Dashed arrows show which Skills Hub tool surfaces a skill once it completes (6 of 16 skills have a trigger). Generated from the per-project `skills.json` files.
+Every skill in [`dev-rel-skills.json`](../dev-rel-skills.json), grouped by project. Dashed arrows show which Skills Hub tool surfaces a skill once it completes (6 of 16 skills have a trigger). Generated from the per-project `skills.json` files.
 
 ```mermaid
 flowchart LR
@@ -75,7 +75,7 @@ Every project was run on a PC and, where relevant, on a real Qualcomm IQ8 board.
 ## Integration with Dragon Genie (proposed, not final)
 
 1. Projects author `skills.json`; the generator and validator keep them consistent.
-2. [`dev-rel-skill.json`](../dev-rel-skill.json) is submitted as the single inventory.
+2. [`dev-rel-skills.json`](../dev-rel-skills.json) is submitted as the single inventory.
 3. Changes go in by pull request; compatibility and ownership map to registry fields.
 4. The registry stays central, with delivery through public or customer channels.
 
@@ -100,5 +100,5 @@ The exact intake format and the P1/P2/P3 exchange model are open.
 ## Likely questions
 
 - **Why not only tools?** Tools are deterministic. Skills decide when and how to combine them, and carry the evidence.
-- **How do skills avoid going stale?** The check regenerates and validates every manifest, and fails if [`dev-rel-skill.json`](../dev-rel-skill.json) is out of date.
+- **How do skills avoid going stale?** The check regenerates and validates every manifest, and fails if [`dev-rel-skills.json`](../dev-rel-skills.json) is out of date.
 - **How does this reach customers?** The registry is central; the delivery path is still open.
